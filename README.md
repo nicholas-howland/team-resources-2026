@@ -1,6 +1,6 @@
 # 2026 team resources
 
-This repository contains links to resources as well as resources to be used for the NCAE Cyber Games
+This repository contains links to resources as well as resources themselves to be used for the NCAE Cyber Games by Eastern Washington University Team 1 in the year of 2026
 
 ## Tools
 
