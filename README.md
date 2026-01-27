@@ -12,7 +12,9 @@ This repository contains links to resources as well as resources to be used for 
 |                                                          |                                                                              |
 
 ## Scripts
-General Purpose internal script descriptions go here
+
+### Panex.sh
+Some automated detection of panix attacks. Some customization may be required during game day, some of the searches are keyword based and not heuristic based. Good script to scrap for parts as needed.
 
 
 ## Configuration Locations
