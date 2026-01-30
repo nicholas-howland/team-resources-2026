@@ -72,6 +72,8 @@ Add a Firewall Rule
 `/ip firewall filter add chain=forward protocol=tcp dst-port=<external-port> action=<accept|drop|reject>`
 
 
+- To enable port forwarding enable the Bridge Ports and NAT in GUI
+- Port mapping is the option that is needed to map an external port to an intenal resource and is easier to do in the GUI
 
 
 
