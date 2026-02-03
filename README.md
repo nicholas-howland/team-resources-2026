@@ -17,6 +17,14 @@ This repository contains links to resources as well as resources themselves to b
 Some automated detection of panix attacks. Some customization may be required during game day, some of the searches are keyword based and not heuristic based. Good script to scrap for parts as needed.
 
 
+## Recovery of the Root Password via GRUB
+- Reboot the system and press 'e' at the GRUB menu to edit the boot parameters.
+- On the line that starts with linux replace `ro quiet` with `rw init=/bin/bash`.
+- This will allow for a passwordless login to the root user in order to reset passwords or make system changes.
+- Once the root prompt is reached use `mount -o remount,rw /` to mount the root file system
+- Change the password of the root or a sudo user with `passwd`
+- Force reboot with `reboot -f`
+
 ## Configuration Locations
 SMB Config
 
