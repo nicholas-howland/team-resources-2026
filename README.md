@@ -9,7 +9,7 @@ This repository contains links to resources as well as resources themselves to b
 | https://github.com/DominicBreuker/pspy                   | Used to hunt for malicious binaries                                          |
 | https://github.com/Aegrah/PANIX                          | Privilege escallation scripts which can be used to identify areas of potential compromise |
 | https://pentestmonkey.net/tools/audit/unix-privesc-check | Privilege escalation checker from pentest monkey                             |
-|                                                          |                                                                              |
+| https://github.com/CyberDie22/ncae-2026/                 | System hardening utility by CyberDie22 robustly written in Rust              |
 
 ## Scripts
 
