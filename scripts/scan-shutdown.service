@@ -1,0 +1,13 @@
+[Unit]
+Description=Port Scan Detector on Port 111
+After=network.target
+
+[Service]
+Type=simple
+ExecStart=/opt/scan-shutdown.py # ETHERNET PORT and THRESHOLD should be configured here
+Restart=on-failure
+User=root
+AmbientCapabilities=CAP_NET_RAW CAP_NET_ADMIN
+
+[Install]
+WantedBy=multi-user.target
