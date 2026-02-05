@@ -16,6 +16,8 @@ This repository contains links to resources as well as resources themselves to b
 ### Panex.sh
 Some automated detection of panix attacks. Some customization may be required during game day, some of the searches are keyword based and not heuristic based. Good script to scrap for parts as needed.
 
+### ARP-Spoof-Detector.py
+This script will attempt to detect if there is an arp spoofing attack occuring by using the existing ARP table to determine sus ARP advertisements.
 
 ## Recovery of the Root Password via GRUB
 - Reboot the system and press 'e' at the GRUB menu to edit the boot parameters.
