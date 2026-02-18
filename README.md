@@ -60,6 +60,19 @@ smb Configured Users
 
 `/etc/samba/smbpasswd`
 
+## Linux network configuration using netplan
+sudo nano /etc/netplan/01-network-manager-all.yaml
+```yaml
+netowrk:
+  version: 2
+    renderer: NetworkManager
+    ethernets:
+		ens18:
+			addrsses:
+				- <local-ip-address>/24
+			gateway4: <gateway-ip>
+```
+
 ## MikroTik Configuration Information
 Print Interface Details
 
