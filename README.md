@@ -60,8 +60,10 @@ smb Configured Users
 
 `/etc/samba/smbpasswd`
 
-## Linux network configuration using netplan
-sudo nano /etc/netplan/01-network-manager-all.yaml
+## Linux Network Configuration
+
+### Netplan Method
+/etc/netplan/01-network-manager-all.yaml
 ```yaml
 netowrk:
   version: 2
@@ -71,6 +73,22 @@ netowrk:
 			addrsses:
 				- <local-ip-address>/24
 			gateway4: <gateway-ip>
+```
+### /etc/network/interfaces Method
+Listed here for information only, when possible use netplan. This is a legacy configuration method that may cause issues on systems that use netplan. After changing the configuration use `ifdown` then `ifup` to effect the change.
+```
+# dhcp network config
+auto <interface-name>
+iface <interface-name> inet dhcp
+
+# static network config
+auto <interface-name>
+iface <interface-name> inet static
+    address <ip-address>
+    netmask <subnet-mask>
+    network <base-network-address>
+    broadcast <broadcast-address>
+    gateway <gateway-ip>
 ```
 
 ## MikroTik Configuration Information
