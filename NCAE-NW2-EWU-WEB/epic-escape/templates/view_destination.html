@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ destination[1] }} - Epic Escape{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <h1 class="text-center">{{ destination[1] }}</h1>  <!-- Destination Name -->
+    <p class="text-center">{{ destination[2] }}</p>  <!-- Destination Description -->
+
+    <h2 class="mt-4 text-center">Available Packages</h2>
+    <div class="row justify-content-center">
+        {% if packages %}
+            {% for package in packages %}
+            <div class="col-md-4 mb-4">
+                <div class="card text-center">  <!-- Center text in the card -->
+                    <img src="{{ url_for('static', filename=package[4]) }}" class="card-img-top">  <!-- Package Image -->
+                    <div class="card-body">
+                        <h5 class="card-title">{{ package[1] }}</h5>  <!-- Package Title -->
+                        <p class="card-text">{{ package[2] }}</p>
+                        <p class="card-text">${{ package[3] }}</p>
+                        <!-- Star Rating Display -->
+                        <div class="rating mb-2 mt-auto">
+                            {% set avg_rating = package[5] if package[5] is not none else 0 %}
+                            {% for star in range(5) %}
+                                {% if star < avg_rating %}
+                                    <span>&#9733;</span>  <!-- Filled Star -->
+                                {% else %}
+                                    <span>&#9734;</span>  <!-- Empty Star -->
+                                {% endif %}
+                            {% endfor %}
+                        </div>
+                        <div class="button-container justify-content-center mt-auto">
+                            {% if package[6] %}
+                                <button class="btn btn-secondary mt-auto" disabled>Already Booked</button>
+                            {% else %}                                                
+                                <a href="{{ url_for('packages.view_package', package_id=package[0]) }}" class="btn btn-info mt-auto">View Details</a>
+                                <a href="{{ url_for('bookings.create_booking', package_id=package[0]) }}" class="btn btn-primary mt-auto">Book Now</a>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        {% else %}
+            <p class="text-center">No packages available for this destination.</p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

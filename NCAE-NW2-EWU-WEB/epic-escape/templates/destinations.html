@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+
+{% block title %}Destinations - Epic Escape{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <h1 class="text-center">Destinations</h1>
+    <div class="row justify-content-center">
+        {% for destination in destinations %}
+        <div class="col-md-4 mb-4">
+            <div class="card d-flex flex-column" style="height: 100%;">
+                <img src="{{ url_for('static', filename=destination[3]) }}" class="card-img-top" alt="{{ destination[1] }}">
+                <div class="card-body d-flex flex-column flex-grow-1">
+                    <h5 class="card-title">{{ destination[1] }}</h5>
+                    <p class="card-text mt-2">{{ destination[2] }}</p>
+                    <a href="{{ url_for('destinations.destination', name=destination[1].replace(' ', '_')) }}" class="btn btn-primary mt-auto">View Details</a>
+                </div>
+            </div>
+            
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

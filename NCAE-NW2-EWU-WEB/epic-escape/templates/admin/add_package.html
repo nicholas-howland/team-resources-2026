@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}Add New Package{% endblock %}
+{% block content %}
+<h2>Add New Package</h2>
+
+<!-- Display success message -->
+{% if success %}
+<div class="alert alert-success" role="alert">
+    {{ success }}
+</div>
+{% endif %}
+
+<!-- Display error message -->
+{% if error %}
+<div class="alert alert-danger" role="alert">
+    {{ error }}
+</div>
+{% endif %}
+
+<form method="post" enctype="multipart/form-data">
+    <div class="form-group">
+        <label for="title">Package Title</label>
+        <input type="text" class="form-control" name="title" id="title" required>
+    </div>
+    <div class="form-group">
+        <label for="description">Description</label>
+        <textarea class="form-control" name="description" id="description" rows="4" required></textarea>
+    </div>
+    <div class="form-group">
+        <label for="price">Price</label>
+        <input type="number" class="form-control" name="price" id="price" required>
+    </div>
+    <div class="form-group">
+        <label for="image">Upload Image</label>
+        <input type="file" class="form-control-file" name="image" id="image" accept="image/*" required>
+    </div>
+    <div class="form-group">
+        <label for="dest_id">Select Destination</label>
+        <select class="form-control" name="dest_id" id="dest_id" required>
+            <option value="">Choose...</option>
+            {% for dest in destinations %}
+                <option value="{{ dest[0] }}">{{ dest[1] }}</option>
+            {% endfor %}
+        </select>
+    </div>
+    <button type="submit" class="btn btn-primary">Add Package</button>
+    <a href="{{ url_for('destinations.destinations') }}" class="btn btn-secondary">Back</a>
+</form>
+{% endblock %}

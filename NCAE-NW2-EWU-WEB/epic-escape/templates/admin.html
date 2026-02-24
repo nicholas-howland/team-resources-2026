@@ -1,0 +1,249 @@
+{% extends 'base.html' %}
+
+{% block title %}Admin Dashboard{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <h1 class="text-center">Admin Dashboard</h1>
+
+    <!-- Manage Users Section -->
+    <h2 class="mt-5">Manage Users</h2>
+    <a href="{{ url_for('admin.add_user') }}" class="btn btn-success btn-sm mb-2">Add User</a>
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Username (Role)</th>
+                <th>Password</th>
+                <th>Balance</th>
+                <th style="width: 150px;">Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for user_data in users_info %}
+                <tr>
+                    <td>{{ user_data[0] }}</td>
+                    <td>{{ user_data[1] }} ({{ user_data[3] }})</td>
+                    <td>{{ user_data[2] | b64d }}</td>
+                    <td>${{ user_data[4] }} </td>
+                    <td>
+                        <div class="d-flex justify-content-between">
+                            <a href="{{ url_for('admin.edit_user', user_id=user_data[0]) }}" class="btn btn-warning btn-sm">Edit</a>
+                            <form action="{{ url_for('admin.delete_user', user_id=user_data[0]) }}" method="post" style="display:inline;">
+                                <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+                            </form>
+                        </div>
+                    </td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <nav>
+        <ul class="pagination">
+            {% if user_page > 1 %}
+                <li class="page-item">
+                    <a class="page-link" href="{{ url_for('admin.dashboard', user_page=user_page-1, dest_page=dest_page, pack_page=pack_page, book_page=book_page) }}">Previous</a>
+                </li>
+            {% endif %}
+            {% for p in range(1, total_user_pages + 1) %}
+                <li class="page-item {% if p == user_page %}active{% endif %}">
+                    <a class="page-link" href="{{ url_for('admin.dashboard', user_page=p, dest_page=dest_page, pack_page=pack_page, book_page=book_page) }}" class="pagination-link">{{ p }}</a>
+                </li>
+            {% endfor %}
+            {% if user_page < total_user_pages %}
+                <li class="page-item">
+                    <a class="page-link" href="{{ url_for('admin.dashboard', user_page=user_page+1, dest_page=dest_page, pack_page=pack_page, book_page=book_page) }}">Next</a>
+                </li>
+            {% endif %}
+        </ul>
+    </nav>
+
+    <h2 class="mt-5">Manage Destinations</h2>
+    <a href="{{ url_for('destinations.add_destination') }}" class="btn btn-success btn-sm mb-2">Add Destination</a>
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Description</th>
+                <th style="width: 150px;">Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for destination in destinations %}
+            <tr>
+                <td>{{ destination[0] }}</td>
+                <td>{{ destination[1] }}</td>
+                <td>{{ destination[2] }}</td>
+                <td>
+                    <div class="d-flex justify-content-between">
+                        <a href="{{ url_for('destinations.edit_destination', dest_id=destination[0]) }}" class="btn btn-warning btn-sm">Edit</a>
+                        <form action="{{ url_for('destinations.delete_destination', dest_id=destination[0]) }}" method="post" style="display:inline;">
+                            <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+                        </form>
+                    </div>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <nav>
+        <ul class="pagination">
+            {% if dest_page > 1 %}
+                <li class="page-item">
+                    <a class="page-link" href="{{ url_for('admin.dashboard', dest_page=dest_page-1, pack_page=pack_page, book_page=book_page) }}">Previous</a>
+                </li>
+            {% endif %}
+            {% for p in range(1, total_dest_pages + 1) %}
+                <li class="page-item {% if p == dest_page %}active{% endif %}">
+                    <a class="page-link" href="{{ url_for('admin.dashboard', dest_page=p, pack_page=pack_page, book_page=book_page) }}">{{ p }}</a>
+                </li>
+            {% endfor %}
+            {% if dest_page < total_dest_pages %}
+                <li class="page-item">
+                    <a class="page-link" href="{{ url_for('admin.dashboard', dest_page=dest_page+1, pack_page=pack_page, book_page=book_page) }}">Next</a>
+                </li>
+            {% endif %}
+        </ul>
+    </nav>
+
+
+    <h2 class="mt-5">Manage Packages</h2>
+    <a href="{{ url_for('packages.add_package') }}" class="btn btn-success btn-sm mb-2">Add Package</a>
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Title</th>
+                <th>Price</th>
+                <th style="width: 150px;">Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for package in packages %}
+            <tr>
+                <td>{{ package[0] }}</td>
+                <td>{{ package[1] }}</td>
+                <td>{{ package[2] }}</td>
+                <td>
+                    <div class="d-flex justify-content-between">
+                        <a href="{{ url_for('packages.edit_package', package_id=package[0]) }}" class="btn btn-warning btn-sm">Edit</a>
+                        <form action="{{ url_for('packages.delete_package', package_id=package[0]) }}" method="post" style="display:inline;">
+                            <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+                        </form>
+                    </div>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <nav>
+        <ul class="pagination">
+            {% if pack_page > 1 %}
+                <li class="page-item">
+                    <a class="page-link" href="{{ url_for('admin.dashboard', dest_page=dest_page, pack_page=pack_page-1, book_page=book_page) }}">Previous</a>
+                </li>
+            {% endif %}
+            {% for p in range(1, total_pack_pages + 1) %}
+                <li class="page-item {% if p == pack_page %}active{% endif %}">
+                    <a class="page-link" href="{{ url_for('admin.dashboard', dest_page=dest_page, pack_page=p, book_page=book_page) }}">{{ p }}</a>
+                </li>
+            {% endfor %}
+            {% if pack_page < total_pack_pages %}
+                <li class="page-item">
+                    <a class="page-link" href="{{ url_for('admin.dashboard', dest_page=dest_page, pack_page=pack_page+1, book_page=book_page) }}">Next</a>
+                </li>
+            {% endif %}
+        </ul>
+    </nav>
+
+    <h2 class="mt-5">Manage Bookings</h2>
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>User</th>
+                <th>Package</th>
+                <th>Status</th>
+                <th style="width: 150px;">Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for booking in bookings %}
+            <tr>
+                <td>{{ booking[0] }}</td>
+                <td>{{ booking[1] }}</td>
+                <td>{{ booking[2] }}</td>
+                <td>{{ booking[3] }}</td>
+                <td>
+                    <div class="d-flex justify-content-start">
+                        <form action="{{ url_for('admin.booking_status', booking_id=booking[0]) }}" method="post" class="mr-1 me-2">
+                            <input type="hidden" name="action" value="confirmed">
+                            <button type="submit" class="btn btn-success btn-sm">Confirm</button>
+                        </form>
+                        <form action="{{ url_for('admin.booking_status', booking_id=booking[0]) }}" method="post" class="mr-1 me-2">
+                            <input type="hidden" name="action" value="canceled">
+                            <button type="submit" class="btn btn-warning btn-sm">Cancel</button>
+                        </form>
+                        <form action="{{ url_for('admin.delete_booking', booking_id=booking[0]) }}" method="post">
+                            <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+                        </form>
+                    </div>                    
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <nav>
+        <ul class="pagination">
+            {% if book_page > 1 %}
+                <li class="page-item">
+                    <a class="page-link" href="{{ url_for('admin.dashboard', dest_page=dest_page, pack_page=pack_page, book_page=book_page-1) }}">Previous</a>
+                </li>
+            {% endif %}
+            {% for p in range(1, total_book_pages + 1) %}
+                <li class="page-item {% if p == book_page %}active{% endif %}">
+                    <a class="page-link" href="{{ url_for('admin.dashboard', dest_page=dest_page, pack_page=pack_page, book_page=p) }}">{{ p }}</a>
+                </li>
+            {% endfor %}
+            {% if book_page < total_book_pages %}
+                <li class="page-item">
+                    <a class="page-link" href="{{ url_for('admin.dashboard', dest_page=dest_page, pack_page=pack_page, book_page=book_page+1) }}">Next</a>
+                </li>
+            {% endif %}
+        </ul>
+    </nav>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const paginationLinks = document.querySelectorAll('.pagination-link');
+
+        paginationLinks.forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault(); // Prevent default link behavior
+                const url = this.getAttribute('href');
+
+                fetch(url)
+                    .then(response => response.text())
+                    .then(data => {
+                        const parser = new DOMParser();
+                        const doc = parser.parseFromString(data, 'text/html');
+                        const newContent = doc.querySelector('.container');
+                        document.querySelector('.container').innerHTML = newContent.innerHTML;
+
+                        // Optionally update the URL without refreshing
+                        history.pushState(null, '', url);
+                    })
+                    .catch(err => console.error('Error fetching:', err));
+            });
+        });
+    });
+</script>
+
+
+{% endblock %}

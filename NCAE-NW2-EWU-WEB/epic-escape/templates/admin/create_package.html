@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% block title %}Admin - Create Packages{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <h1 class="text-center">Admin - Create Packages</h1>
+
+    <form action="{{ url_for('admin.add_package') }}" method="post">
+        <h2>Add Destination</h2>
+        <div class="form-group">
+            <label for="name">Destination Name:</label>
+            <input type="text" class="form-control" id="name" name="name" required>
+        </div>
+        <div class="form-group">
+            <label for="description">Destination Description:</label>
+            <input type="text" class="form-control" id="description" name="description" required>
+        </div>
+
+        <h2>Add Package</h2>
+        <div class="form-group">
+            <label for="title">Package Title:</label>
+            <input type="text" class="form-control" id="title" name="title" required>
+        </div>
+        <div class="form-group">
+            <label for="description">Description:</label>
+            <textarea class="form-control" id="description" name="description" required></textarea>
+        </div>
+        <div class="form-group">
+            <label for="price">Price:</label>
+            <input type="number" class="form-control" id="price" name="price" step="0.01" required>
+        </div>
+        <div class="form-group">
+            <label for="image_url">Image URL:</label>
+            <input type="text" class="form-control" id="image_url" name="image_url" required>
+        </div>
+        <div class="form-group">
+            <label for="dest_id">Select Destination:</label>
+            <select class="form-control" id="dest_id" name="dest_id" required>
+                {% for destination in destinations %}
+                    <option value="{{ destination[0] }}">{{ destination[1] }}</option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Add Destination and Package</button>
+    </form>
+</div>
+{% endblock %}

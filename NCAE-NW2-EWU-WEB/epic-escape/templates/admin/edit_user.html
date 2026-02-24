@@ -1,0 +1,76 @@
+{% extends 'base.html' %}
+
+{% block title %}Edit User{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <h1>Edit User</h1>
+
+    {% if success %}
+        <div class="alert alert-success">{{ success }}</div>
+    {% endif %}
+    {% if error %}
+        <div class="alert alert-danger">{{ error }}</div>
+    {% endif %}
+
+    <form action="{{ url_for('admin.edit_user', user_id=user_data[0]) }}" method="post" autocomplete="off">
+        <div class="form-group">
+            <label for="username">Username</label>
+            <input type="text" class="form-control" id="username" name="username" value="{{ user_data[1] }}" required>
+        </div>
+
+        <!-- Password with show/hide toggle -->
+        <div class="form-group">
+            <label for="password">Password</label>
+            <div class="input-group">
+                <input
+                    type="password"
+                    class="form-control"
+                    id="password"
+                    name="password"
+                    value="{{ user_data[2]|b64d }}"
+                    required
+                    aria-describedby="togglePassword"
+                    autocomplete="new-password"
+                >
+                <div class="input-group-append">
+                    <button class="btn btn-outline-secondary" type="button" id="togglePassword" aria-pressed="false" aria-label="Show password">
+                        Show
+                    </button>
+                </div>
+            </div>
+            <small class="form-text text-muted">Click <strong>Show</strong> to reveal the password. Only do this in a safe/testing environment.</small>
+        </div>
+
+        <div class="form-group">
+            <label for="role">Role</label>
+            <input type="text" class="form-control" id="role" name="role" value="{{ user_data[3] }}" required>
+        </div>
+
+        <div class="form-group">
+            <label for="balance">Balance</label>
+            <input type="number" class="form-control" id="balance" name="balance" value="{{ user_data[4] }}" required>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Update User</button>
+        <a href="{{ url_for('admin.dashboard') }}" class="btn btn-secondary">Cancel</a>
+    </form>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    const toggle = document.getElementById('togglePassword');
+    const pwd = document.getElementById('password');
+
+    if (!toggle || !pwd) return;
+
+    toggle.addEventListener('click', function () {
+        const isHidden = pwd.type === 'password';
+        pwd.type = isHidden ? 'text' : 'password';
+        toggle.textContent = isHidden ? 'Hide' : 'Show';
+        toggle.setAttribute('aria-pressed', String(!isHidden));
+        toggle.setAttribute('aria-label', isHidden ? 'Hide password' : 'Show password');
+    });
+});
+</script>
+{% endblock %}

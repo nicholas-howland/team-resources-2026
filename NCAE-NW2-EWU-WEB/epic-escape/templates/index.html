@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+
+{% block title %}Welcome to Epic Escape{% endblock %}
+
+{% block content %}
+<div class="jumbotron">
+    <img src="../static/logo.png" style="display: block; margin: 0 auto">
+    <h1 class="display-4">Welcome to Epic Escape!</h1>
+    <p class="lead">Your adventure starts here. Discover amazing travel packages and explore new destinations.</p>
+    <hr class="my-4">
+    {% if not user %}
+        <p>Sign up or log in to start your journey.</p>
+        <a class="btn btn-primary btn-lg" href="/login" role="button">Login</a>
+        <a class="btn btn-secondary btn-lg" href="/register" role="button">Register</a>
+    {% else %}
+        <a class="btn btn-primary btn-lg" href="{{ url_for('account.account', user_id=user.user_id)}}" role="button">View My Account</a>
+    {% endif %}
+</div>
+
+<div class="row justify-content-center">
+    {% for dest_id, name in destinations %}
+    <div class="col-md-4 mb-4 justify-content-center">
+        <div class="card mb-4">
+            <img src="{{ url_for('static', filename='images/destinations/' + name|lower|replace(' ', '_') + '.jpg') }}" class="card-img-top" alt="{{ name }}">
+            <div class="card-body">
+                <h5 class="card-title">{{ name }}</h5>
+                <p class="card-text">Discover more about {{ name }}!</p>
+                <a href="{{ url_for('destinations.destination', name=name|lower|replace(' ', '_')) }}" class="btn btn-primary mt-auto">View Destinations</a>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

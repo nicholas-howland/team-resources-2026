@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Add Funds{% endblock %}
+{% block content %}
+<div class="container">
+    <h2>Add Funds to Your Account</h2>
+    <p>Your current balance: ${{ balance }}</p>
+
+    <!-- Display error message -->
+    {% if error %}
+    <div class="alert alert-danger" role="alert">
+        {{ error }}
+    </div>
+    {% elif success %}
+    <div class="alert alert-success" role="alert">
+        {{ success }}
+    </div>
+    {% endif %}
+
+    <form method="POST">
+        <div class="form-group">
+            <label for="amount">Amount to Add</label>
+            <div class="input-group">
+                <div class="input-group-prepend">
+                    <span class="input-group-text">$</span>
+                </div>
+                <input type="number" class="form-control" name="amount" id="amount" step="1.0" min="1.0" required>
+            </div>
+        </div>
+        <button type="submit" class="btn btn-primary">Add Funds</button>
+        <a href="{{ url_for('account.account', user_id=user.user_id) }}" class="btn btn-primary">Back to Account</a>
+    </form>
+</div>
+{% endblock %}
+
+
+
+
+
+}

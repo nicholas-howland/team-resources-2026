@@ -1,0 +1,12 @@
+[Unit]
+Description=Firejail Epic Escape
+After=network.target
+
+[Service]
+Type=simple
+User=epic
+ExecStart=~/firejail.sh
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target

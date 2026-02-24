@@ -1,0 +1,216 @@
+/* General Body and Background Styles */
+body {
+    background-color: #f4f7f9; /* Light Background */
+    color: #333; /* Dark Text */
+    font-family: 'Arial', sans-serif; /* Standard Font */
+}
+
+html, body {
+    height: 100%;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Form styles */
+.form-control {
+    background-color: #ffffff; /* White input background */
+    color: #333; /* Dark text color */
+    border: 1px solid #ccc; /* Light border color */
+}
+
+.form-control:focus {
+    border-color: #ffcc00; /* Bright yellow focus border */
+    background-color: #f0f0f0; /* Slightly darker background on focus */
+    color: #333;
+}
+
+/* Output area */
+pre {
+    background-color: #ffffff; /* White background */
+    color: #333; /* Dark text */
+    border: 1px solid #ccc; /* Light border */
+    padding: 10px;
+    white-space: pre-wrap; /* Ensure the text wraps */
+    overflow-x: auto; /* Add horizontal scroll for long lines */
+}
+
+/* Container Styles */
+.container {
+    padding: 20px;
+    flex: 1;
+}
+
+/* Navbar and Footer Styles */
+.navbar {
+    background-color: #2c3e50; /* Dark blue-gray for Navbar */
+}
+
+.navbar-nav .nav-link {
+    color: #ecf0f1; /* Light color for nav links */
+}
+
+.navbar-nav .nav-link:hover {
+    color: #ffcc00; /* Bright yellow on Hover */
+}
+
+footer {
+    background-color: #2c3e50; /* Dark blue-gray for Footer */
+    color: #ecf0f1; /* Light color for footer text */
+    padding: 1rem;
+    margin-top: auto;
+}
+
+/* Card Styles */
+.card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    background-color: #ffffff; /* White background for cards */
+    border: 1px solid #ccc; /* Light border for cards */
+}
+
+.card-body {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    color: #333; /* Dark text for card body */
+}
+
+.card-fixed-height {
+    min-height: 300px; /* Adjust this value as needed */
+}
+
+/* Card Image Styles */
+.card-img-top {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    filter: brightness(0.9); /* Slightly darken images */
+}
+
+/* Card Title and Text Styles */
+.card-title {
+    font-size: 1.25rem;
+    margin-bottom: 0.75rem;
+    text-align: center;
+    color: #2c3e50; /* Dark blue-gray for Titles */
+}
+
+.card-text {
+    font-size: 1rem;
+    text-align: center;
+    color: #333; /* Dark text */
+}
+
+/* Button Styles */
+.btn-primary {
+    background-color: #ffcc00; /* Bright yellow */
+    border-color: #ffcc00; /* Bright yellow border */
+}
+
+.btn-primary:hover {
+    background-color: #e0a800; /* Darker yellow on hover */
+    border-color: #e0a800; /* Darker yellow border on hover */
+}
+
+/* Ensure row gap is consistent */
+.row {
+    margin-bottom: 1.5rem;
+}
+
+/* Title and Heading Styles */
+h1 {
+    text-align: center;
+    color: #2c3e50; /* Dark blue-gray for Headings */
+}
+
+/* Admin Dashboard Table Styles */
+.table {
+    background-color: #ffffff; /* White background for Table */
+    border-collapse: collapse; /* Remove default spacing between borders */
+    width: 100%;
+    border-spacing: 0 10px;
+}
+
+.table th, .table td {
+    border: 1px solid #ccc; /* Light border for Table Cells */
+    padding: 12px;
+    color: #333; /* Dark text */
+    
+}
+
+.table thead {
+    background-color: #2c3e50; /* Dark blue-gray for Table Header */
+}
+
+.table thead th {
+    color: #ecf0f1; /* Light color for Header */
+}
+
+.table tbody tr:nth-child(even) {
+    background-color: #f9f9f9; /* Light gray for Even Rows */
+}
+
+.table tbody tr:nth-child(odd) {
+    background-color: #ffffff; /* White for Odd Rows */
+}
+
+.table tbody tr:hover {
+    background-color: #e0e0e0; /* Slightly darker on hover */
+}
+
+.button-container {
+    display: flex;
+    gap: 10px
+}
+
+.button-container .btn {
+    margin: 0;
+}
+
+/* Error alert style */
+.alert-container {
+    margin-bottom: 20px;
+}
+
+.alert-danger {
+    background-color: #f8d7da; /* Light red background */
+    color: #721c24; /* Dark red text */
+    border: 1px solid #f5c6cb; /* Lighter red border */
+}
+
+/* General alert style */
+.alert {
+    padding: 15px;
+    border-radius: 0.25rem;
+    margin-bottom: 1rem;
+}
+
+.alert-success {
+    background-color: #d4edda; /* Light green background */
+    color: #155724; /* Dark green text */
+    border: 1px solid #c3e6cb; /* Light green border */
+}
+
+/* Pagination */
+.page-link {
+    color: #333; /* Dark text */
+    background-color: #ffffff; /* White background */
+    border-color: #ccc; /* Light border */
+}
+
+.logo {
+    display: block;
+    margin: auto;
+    width: 250px;
+    height: 200px;
+}
+
+.img-fluid {
+   display: block;
+   margin: 0 auto;
+   max-width: 100%;
+   height: auto;
+   border-radius: 8px;
+}

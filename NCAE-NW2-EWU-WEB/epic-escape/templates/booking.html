@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+{% block title %}Booking Details - Epic Escape{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h1 class="text-center my-4">Book Your Package: {{ package[0] }}</h1>
+    <p><strong>Price:</strong> ${{ package[1] }}</p>
+    <form method="POST">
+        <div class="form-group">
+            <label for="name">Your Name</label>
+            <input type="text" class="form-control" id="name" name="name" required>
+        </div>
+        <div class="form-group">
+            <label for="email">Your Email</label>
+            <input type="email" class="form-control" id="email" name="email" required>
+        </div>
+        <button type="submit" class="btn btn-primary">Confirm Booking</button>
+    </form>
+    <a href="{{ url_for('account.account', user_id=user.user_id) }}" class="btn btn-secondary mt-4">Back to Account</a>
+</div>
+{% endblock %}

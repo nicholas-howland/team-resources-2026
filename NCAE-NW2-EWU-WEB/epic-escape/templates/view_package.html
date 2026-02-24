@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+
+{% block title %}View Package - {{ package[0] }}{% endblock %}
+
+{% block content %}
+<h1>{{ package[1] }}</h1> <!-- Package Title -->
+<img src="{{ url_for('static', filename=package[4]) }}" class="img-fluid mb-3"> <!-- Package Image -->
+<p><strong>Description:</strong> {{ package[3] }}</p>
+<p><strong>Price:</strong> ${{ package[2] }}</p> <!-- Package Price -->
+{% if not user %}
+    <a href="{{ url_for('bookings.create_booking', package_id=package[0]) }}" class="btn btn-primary">Book Now</a> <!-- Book Now button -->
+{% else %}
+    <button class="btn btn-secondary mt-auto" disabled>Already Booked</button>
+{% endif %}
+<a href="{{ url_for('destinations.destinations') }}" class="btn btn-secondary">Back to Destinations</a> <!-- Back to Packages button -->
+{% endblock %}
