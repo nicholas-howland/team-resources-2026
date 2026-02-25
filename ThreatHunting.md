@@ -2,7 +2,7 @@
 General threat hunting resources for identifying odd services, ports, and binaries
 
 ## Generally 
-If you are on the services team then your first priority is to know what users should be allowed on your system and remove all of the non system users by updating their login shells to be something non interactive. Next your energy should be entirely dedicated to getting your service up and running and rooting out configuration specific backdoors, threat hunters will work on the system wide stuff such as ssh configs, systemd-services, and sketchy processes.
+If you are on the services team then your first priority is to know what users should be allowed on your system and remove non system users by updating their login shells to be something non interactive in case they need to be re-enabled if removed by mistake. Next your energy should be entirely dedicated to getting your service up and running and rooting out configuration specific backdoors, threat hunters will work on the system wide stuff such as ssh configs, systemd-services, and sketchy processes.
 
 ## General Playbook Questions
 - How should we distribute passwords?
