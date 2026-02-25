@@ -33,6 +33,7 @@ When a backdoor is discovered go around to each machine and patch/remove and con
 - Look for and disable dumb management protocols like telnet
 - Review users by comparing the 
 - General Areas
+  - .bashrc file for persistance
   - Review crontab
   - Review enabled services that are installed and disable unfamiliar ones
   - Review Installed Packages
