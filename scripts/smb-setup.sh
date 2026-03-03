@@ -5,7 +5,7 @@
 apt update -y
 apt install samba
 systemctl status smbd
-ufw allow samba
+# TODO: Add in a firewall rule to allow for smb to traverse the network.
 smbpasswd -a blueteam
 
 
