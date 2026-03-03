@@ -1,5 +1,5 @@
 #!/bin/bash
-
+# From: https://github.com/CSUSB-CISO/csusb-ncae/blob/main/linux-skwipts/dnsbruh.sh
 read -p "Team Number: " team
 read -p "Host Name: " name
 read -p "Ip: " ip
