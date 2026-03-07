@@ -1,0 +1,13 @@
+[Unit]
+Description=Firejail Etech Academy
+After=network.target
+
+[Service]
+Type=simple
+User=etech
+WorkingDirectory=/home/etech/etechacademy
+ExecStart=/home/etech/firejail_etech.sh
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target

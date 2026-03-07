@@ -1,0 +1,44 @@
+#If public toolset list is approved
+#Was looking up red team tools to get into mindset of defending and saw some scripts that could be used for identification
+https://github.com/0xMrNiko/Awesome-Red-Teaming?tab=readme-ov-file
+
+#linpeas
+curl -L https://github.com/peass-ng/PEASS-ng/releases/latest/download/linpeas.sh -O
+
+#SUID3NUM
+wget https://raw.githubusercontent.com/Anon-Exploiter/SUID3NUM/master/suid3num.py --no-check-certificate && chmod 777 suid3num.py
+
+#nmap
+sudo apt install nmap
+
+#nikto
+#git clone https://github.com/sullo/nikto
+#may need to check if perl is present on linux box
+sudo apt install nikto
+
+#sudo killer
+https://github.com/TH3xACE/SUDO_KILLER.git
+
+#psypy
+https://github.com/DominicBreuker/pspy.git
+
+#tcpdump
+sudo apt install tcpdump
+
+#osquery
+wget https://pkg.osquery.io/deb/osquery_5.21.0-1.linux_amd64.deb && sudo apt install ./osquery_5.21.0-1.linux_amd64.deb
+
+#lynis
+git clone https://github.com/CISOfy/lynis
+
+#firejail
+sudo apt-get update -qy
+sudo apt-get install -qy \
+  git build-essential fakeroot lintian libapparmor-dev pkg-config gawk
+git clone 'https://github.com/netblue30/firejail.git' &&
+cd firejail &&
+./configure &&
+make dist &&
+./mkdeb.sh &&
+sudo dpkg -i ./*.deb &&
+make installcheck
