@@ -42,3 +42,9 @@ make dist &&
 ./mkdeb.sh &&
 sudo dpkg -i ./*.deb &&
 make installcheck
+
+#fail2ban
+sudo apt install fail2ban
+
+#snort
+sudo apt install snort
